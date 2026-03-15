@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ambition Kids – Bundle Selector Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #f5f0e8;
+    padding: 40px 16px;
+    color: #1a1a1a;
+  }
+
+  /* ── PAGE CONTEXT WRAPPER (simulates existing PDP above) ── */
+  .pdp-context {
+    max-width: 780px;
+    margin: 0 auto 0;
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px 24px 0;
+    border: 1px solid #e8ddd0;
+  }
+  .pdp-context__label {
+    font-size: 11px;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-bottom: 8px;
+  }
+  .pdp-context__title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .pdp-context__price {
+    font-size: 22px;
+    font-weight: 900;
+    color: #e05c00;
+    margin-bottom: 14px;
+  }
+  .pdp-context__price span {
+    font-size: 14px;
+    color: #aaa;
+    text-decoration: line-through;
+    font-weight: 600;
+    margin-left: 8px;
+  }
+  .pdp-context__variants {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .pdp-context__variant {
+    padding: 7px 16px;
+    border-radius: 8px;
+    border: 1.5px solid #e0d5c8;
+    font-size: 13px;
+    font-weight: 700;
+    color: #666;
+    cursor: pointer;
+    background: #fff;
+    font-family: 'Nunito', sans-serif;
+    transition: all .15s;
+  }
+  .pdp-context__variant.active {
+    background: #1a1a1a;
+    border-color: #1a1a1a;
+    color: #fff;
+  }
+  .pdp-context__divider {
+    border: none;
+    border-top: 1px dashed #e8ddd0;
+    margin: 0 -24px;
+  }
+
+  /* ══════════════════════════════════════════
+     BUNDLE SELECTOR SECTION
+  ══════════════════════════════════════════ */
+  .ak-bundle {
+    max-width: 780px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 0 0 16px 16px;
+    padding: 24px 24px 28px;
+    border: 1px solid #e8ddd0;
+    border-top: none;
+  }
+
+  .ak-bundle__header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .ak-bundle__icon {
+    width: 36px;
+    height: 36px;
+    background: #fff4e6;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .ak-bundle__title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #1a1a1a;
+    line-height: 1.2;
+  }
+  .ak-bundle__subtitle {
+    font-size: 12px;
+    color: #888;
+    font-weight: 600;
+    margin-top: 1px;
+  }
+
+  /* Tabs */
+  .ak-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    background: #f5f0e8;
+    padding: 4px;
+    border-radius: 10px;
+  }
+  .ak-tab {
+    flex: 1;
+    min-width: 70px;
+    padding: 8px 10px;
+    border-radius: 7px;
+    border: none;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 700;
+    color: #999;
+    cursor: pointer;
+    transition: all .18s;
+    font-family: 'Nunito', sans-serif;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .ak-tab.active {
+    background: #fff;
+    color: #e05c00;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+  }
+
+  /* Cards */
+  .ak-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  @media (max-width: 560px) {
+    .ak-cards { grid-template-columns: 1fr; }
+    .pdp-context__variants { gap: 6px; }
+    .ak-tab { min-width: unset; font-size: 12px; }
+  }
+
+  .ak-card {
+    background: #fffaf5;
+    border-radius: 12px;
+    border: 1.5px solid #ede0cf;
+    padding: 14px 12px 14px;
+    text-align: center;
+    position: relative;
+    transition: border-color .15s, box-shadow .15s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .ak-card:hover {
+    border-color: #e05c00;
+    box-shadow: 0 2px 12px rgba(224,92,0,.10);
+  }
+  .ak-card.featured {
+    border-color: #2E7D32;
+    border-width: 2px;
+    background: #f7fff7;
+  }
+  .ak-card.featured:hover {
+    border-color: #2E7D32;
+    box-shadow: 0 2px 12px rgba(46,125,50,.12);
+  }
+
+  /* Badge */
+  .ak-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2E7D32;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+    letter-spacing: .02em;
+  }
+
+  /* Card image placeholder */
+  .ak-card__img-wrap {
+    width: 76px;
+    height: 76px;
+    margin: 4px auto 10px;
+    position: relative;
+  }
+  .ak-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+  .ak-card__img-placeholder {
+    width: 76px;
+    height: 76px;
+    background: linear-gradient(135deg, #fff4e0, #ffe8c0);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    border: 1px solid #f0d9b5;
+  }
+
+  .ak-card__name {
+    font-size: 13px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .ak-card__books {
+    font-size: 10.5px;
+    color: #999;
+    line-height: 1.7;
+    margin-bottom: auto;
+    padding-bottom: 10px;
+  }
+  .ak-card__books-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  .ak-card__books-item::before {
+    content: '✓';
+    font-size: 9px;
+    color: #2E7D32;
+    font-weight: 900;
+  }
+
+  .ak-card__price-block {
+    margin-top: 10px;
+    width: 100%;
+  }
+  .ak-card__price {
+    font-size: 22px;
+    font-weight: 900;
+    color: #1a1a1a;
+    line-height: 1;
+    margin-bottom: 3px;
+  }
+  .ak-card.featured .ak-card__price {
+    color: #2E7D32;
+  }
+  .ak-card__mrp-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-size: 11.5px;
+    margin-bottom: 2px;
+  }
+  .ak-card__mrp {
+    text-decoration: line-through;
+    color: #bbb;
+  }
+  .ak-card__discount {
+    color: #2E7D32;
+    font-weight: 800;
+  }
+  .ak-card__tax {
+    font-size: 9.5px;
+    color: #bbb;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  /* ATC Button */
+  .ak-card__btn {
+    display: block;
+    width: 100%;
+    padding: 9px 10px;
+    border-radius: 8px;
+    border: none;
+    background: #e05c00;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all .15s;
+    font-family: 'Nunito', sans-serif;
+    letter-spacing: .01em;
+  }
+  .ak-card.featured .ak-card__btn {
+    background: #2E7D32;
+  }
+  .ak-card__btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+  .ak-card__btn:active {
+    transform: translateY(0);
+  }
+  .ak-card__btn.added {
+    background: #1b5e20 !important;
+  }
+
+  /* Success toast */
+  .ak-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #1a1a1a;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0;
+    transition: all .25s;
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 999;
+    font-family: 'Nunito', sans-serif;
+  }
+  .ak-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- Simulated existing PDP above (for context) -->
+<div class="pdp-context">
+  <div class="pdp-context__label">↑ Existing PDP (variant selector above)</div>
+  <div class="pdp-context__title">Preschool Kids Worksheets – Buy 1 Get 1 Free</div>
+  <div class="pdp-context__price">₹649 <span>₹1,999</span></div>
+  <div class="pdp-context__variants">
+    <button class="pdp-context__variant active" onclick="setContextVariant(this,'nursery')">Nur.</button>
+    <button class="pdp-context__variant" onclick="setContextVariant(this,'lkg')">LKG</button>
+    <button class="pdp-context__variant" onclick="setContextVariant(this,'ukg')">UKG</button>
+    <button class="pdp-context__variant" onclick="setContextVariant(this,'toddlers')">2.5–3.5 Yrs</button>
+  </div>
+  <hr class="pdp-context__divider">
+</div>
+
+<!-- ══ BUNDLE SELECTOR SECTION (this is what gets added) ══ -->
+<div class="ak-bundle" id="akBundleSection">
+
+  <div class="ak-bundle__header">
+    <div class="ak-bundle__icon">🎁</div>
+    <div>
+      <div class="ak-bundle__title">Smart Savings For Parents!</div>
+      <div class="ak-bundle__subtitle">Choose your bundle — save more, learn more</div>
+    </div>
+  </div>
+
+  <!-- Variant Tabs -->
+  <div class="ak-tabs" id="akTabs">
+    <button class="ak-tab active" data-tab="nursery">Nur.</button>
+    <button class="ak-tab" data-tab="lkg">LKG</button>
+    <button class="ak-tab" data-tab="ukg">UKG</button>
+    <button class="ak-tab" data-tab="toddlers">2.5–3.5 Yrs</button>
+  </div>
+
+  <!-- Cards (rendered by JS) -->
+  <div class="ak-cards" id="akCards"></div>
+</div>
+
+<!-- Toast notification -->
+<div class="ak-toast" id="akToast">✓ Added to cart!</div>
+
+<script>
+const BUNDLES = {
+  nursery: {
+    label: "Nursery",
+    tiers: [
+      {
+        name: "Starter Pack",
+        books: ["Nursery Part A"],
+        price: 399, mrp: 649,
+        variantId: "NUR_V1_ID"
+      },
+      {
+        name: "Best Seller",
+        books: ["Nursery Part A", "Nursery Part B", "3+ Brain Booster A"],
+        price: 799, mrp: 1299,
+        variantId: "NUR_V2_ID",
+        featured: true
+      },
+      {
+        name: "Complete Kit",
+        books: ["Nursery Part A", "Nursery Part B", "3+ Brain Booster A", "3+ Brain Booster B", "Coloring A"],
+        price: 1099, mrp: 1999,
+        variantId: "NUR_V3_ID"
+      }
+    ]
+  },
+  lkg: {
+    label: "LKG",
+    tiers: [
+      {
+        name: "Starter Pack",
+        books: ["LKG Part A"],
+        price: 399, mrp: 649,
+        variantId: "LKG_V1_ID"
+      },
+      {
+        name: "Best Seller",
+        books: ["LKG Part A", "LKG Part B", "4+ Brain Booster A"],
+        price: 799, mrp: 1299,
+        variantId: "LKG_V2_ID",
+        featured: true
+      },
+      {
+        name: "Complete Kit",
+        books: ["LKG Part A", "LKG Part B", "4+ Brain Booster A", "4+ Brain Booster B", "Coloring A"],
+        price: 1099, mrp: 1999,
+        variantId: "LKG_V3_ID"
+      }
+    ]
+  },
+  ukg: {
+    label: "UKG",
+    tiers: [
+      {
+        name: "Starter Pack",
+        books: ["UKG Part A"],
+        price: 399, mrp: 649,
+        variantId: "UKG_V1_ID"
+      },
+      {
+        name: "Best Seller",
+        books: ["UKG Part A", "UKG Part B", "5+ Brain Booster A"],
+        price: 799, mrp: 1299,
+        variantId: "UKG_V2_ID",
+        featured: true
+      },
+      {
+        name: "Complete Kit",
+        books: ["UKG Part A", "UKG Part B", "5+ Brain Booster A", "5+ Brain Booster B", "Coloring"],
+        price: 1099, mrp: 1999,
+        variantId: "UKG_V3_ID"
+      }
+    ]
+  },
+  toddlers: {
+    label: "2.5–3.5 Yrs",
+    tiers: [
+      {
+        name: "Starter Pack",
+        books: ["Toddlers Part A"],
+        price: 399, mrp: 649,
+        variantId: "TOD_V1_ID"
+      },
+      {
+        name: "Best Seller",
+        books: ["Toddlers Part A", "Toddlers Part B", "4+ Brain Booster A"],
+        price: 799, mrp: 1299,
+        variantId: "TOD_V2_ID",
+        featured: true
+      },
+      {
+        name: "Complete Kit",
+        books: ["Toddlers Part A", "Toddlers Part B", "Capital Letter", "EVS", "Math Fun"],
+        price: 1099, mrp: 1999,
+        variantId: "TOD_V3_ID"
+      }
+    ]
+  }
+};
+
+let activeTab = 'nursery';
+
+function disc(price, mrp) {
+  return Math.round((1 - price / mrp) * 100);
+}
+
+function renderCards(tab) {
+  const { tiers } = BUNDLES[tab];
+  const html = tiers.map(t => `
+    <div class="ak-card ${t.featured ? 'featured' : ''}">
+      ${t.featured ? '<span class="ak-badge">⭐ Best Value</span>' : ''}
+      <div class="ak-card__img-wrap">
+        <div class="ak-card__img-placeholder">📚</div>
+      </div>
+      <div class="ak-card__name">${t.name}</div>
+      <div class="ak-card__books">
+        ${t.books.map(b => `<div class="ak-card__books-item">${b}</div>`).join('')}
+      </div>
+      <div class="ak-card__price-block">
+        <div class="ak-card__price">₹${t.price}</div>
+        <div class="ak-card__mrp-row">
+          <span class="ak-card__mrp">₹${t.mrp}</span>
+          <span class="ak-card__discount">${disc(t.price, t.mrp)}% off</span>
+        </div>
+        <div class="ak-card__tax">Inc. of all taxes</div>
+        <button class="ak-card__btn" onclick="handleATC(this, '${t.variantId}', '${t.name}')">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('akCards').innerHTML = html;
+}
+
+function switchTab(tab) {
+  if (tab === activeTab) return;
+  activeTab = tab;
+  document.querySelectorAll('#akTabs .ak-tab').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tab);
+  });
+  const cards = document.getElementById('akCards');
+  cards.style.opacity = '0';
+  cards.style.transform = 'translateY(6px)';
+  setTimeout(() => {
+    renderCards(tab);
+    cards.style.transition = 'opacity .2s, transform .2s';
+    cards.style.opacity = '1';
+    cards.style.transform = 'translateY(0)';
+  }, 120);
+}
+
+document.getElementById('akTabs').addEventListener('click', e => {
+  const btn = e.target.closest('.ak-tab');
+  if (btn) switchTab(btn.dataset.tab);
+});
+
+function handleATC(btn, variantId, name) {
+  btn.disabled = true;
+  btn.textContent = 'Adding...';
+
+  // PREVIEW ONLY — in real Shopify this calls /cart/add.js
+  setTimeout(() => {
+    btn.textContent = '✓ Added!';
+    btn.classList.add('added');
+    showToast(`"${name}" added to cart!`);
+    setTimeout(() => {
+      btn.disabled = false;
+      btn.textContent = 'Add to Cart';
+      btn.classList.remove('added');
+    }, 2200);
+  }, 600);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('akToast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// Sync with context variant selector above (demo only)
+function setContextVariant(el, tab) {
+  document.querySelectorAll('.pdp-context__variant').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  switchTab(tab);
+}
+
+// Init
+renderCards('nursery');
+</script>
+</body>
+</html>
